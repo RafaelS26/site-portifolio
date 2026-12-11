@@ -1,0 +1,1178 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfólio de Rafael Santana — análise de dados e automação de IA.">
+  <title>Rafael Santana — Dados & Automação de IA</title>
+  <script>
+    // Esconde os blocos até os cursores começarem a construir. Segurança: libera tudo após 4 s se algo falhar.
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('pre-build');
+      setTimeout(() => document.documentElement.classList.remove('pre-build'), 4000);
+    }
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap');
+    :root {
+      --bg:#08090a; --panel:#101214; --panel2:#16191c; --text:#f5f6f4;
+      --muted:#9a9fa1; --orange:#2fe39a; --orange2:#8bf2c2; --cyan:#22e5ff;
+      --line:#292d30; --green:#39cf78;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
+    a{color:inherit;text-decoration:none}
+    button,input{font:inherit}
+    :focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+    .mono{font-family:"IBM Plex Mono",monospace}
+    .display{font-family:Anton,"Arial Narrow",sans-serif;text-transform:uppercase}
+    .dot{color:var(--orange)}
+
+    .nav{position:sticky;top:0;z-index:50;height:78px;border-bottom:1px solid rgba(255,255,255,.08);background:rgba(8,9,10,.88);backdrop-filter:blur(14px)}
+    .nav-inner{width:min(1180px,calc(100% - 40px));height:100%;margin:auto;display:flex;align-items:center;justify-content:space-between}
+    .logo{font-family:Anton,sans-serif;font-size:25px;letter-spacing:.04em}
+    .logo .first-name{color:var(--orange)}
+    .logo .last-name{color:var(--text)}
+    .nav-links{display:flex;align-items:center;gap:28px;font-size:13px}
+    .nav-links a{position:relative;color:#c9ccca}
+    .nav-links a.active{color:#fff}
+    .nav-links a.active::before{content:"";position:absolute;width:5px;height:5px;border-radius:50%;background:var(--orange);left:-11px;top:5px}
+    .nav-cta{height:42px;padding:0 16px;border:1px solid var(--line);display:flex;align-items:center;background:var(--panel)}
+
+    .build-root{overflow:hidden}
+    .container{width:min(1180px,calc(100% - 40px));margin:auto}
+    .hero{min-height:680px;padding:70px 0 34px;border-bottom:1px solid var(--line);position:relative}
+    .hero-word{position:absolute;z-index:0;top:88px;right:5%;left:auto;transform:none;width:auto;text-align:right;font-size:clamp(78px,14vw,190px);line-height:.78;color:var(--orange);white-space:nowrap;letter-spacing:-.035em}
+    .hero-photo{position:absolute;z-index:2;right:9%;top:235px;width:210px;height:255px;overflow:hidden;border:1px solid #29342f;background:var(--panel);box-shadow:0 12px 55px rgba(47,227,154,.12)}
+    .hero-photo img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 22%;filter:saturate(.72) contrast(1.05)}
+    .hero-photo figcaption{position:absolute;left:8px;bottom:8px;padding:4px 6px;background:rgba(8,9,10,.82);color:var(--green);font:8px "IBM Plex Mono",monospace;letter-spacing:.08em}
+    .hero-grid{position:relative;z-index:5;min-height:520px;display:grid;grid-template-columns:1fr 1fr;align-items:end}
+    .hero-copy{padding-bottom:30px}
+    .hero-kicker{font-size:12px;text-transform:uppercase;letter-spacing:.18em;color:#d7dad7;margin:0 0 18px}
+    .hero h1{margin:0;font-family:Anton,sans-serif;text-transform:uppercase;font-size:clamp(46px,6vw,82px);line-height:.92}
+    .hero h1 span{color:var(--orange)}
+    .hero-role{font-size:18px;margin:14px 0}
+    .hero-desc{max-width:500px;color:#b8bdba;font-size:15px;line-height:1.7}
+    .hero-actions{display:flex;align-items:center;gap:14px;margin-top:24px}
+    .btn-orange{height:52px;padding:0 20px;display:inline-flex;align-items:center;background:linear-gradient(90deg,var(--orange),var(--orange2));font-weight:800;font-size:13px;color:#04130b}
+    .available{display:flex;align-items:center;gap:8px;font-size:11px;color:#cbd0cd}
+    .available::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+    .hero-metrics{z-index:7;display:grid;grid-template-columns:repeat(2,1fr);align-self:end;justify-self:end;width:min(380px,100%);border:1px solid var(--line);background:rgba(8,9,10,.82)}
+    .metric{padding:18px;border-right:1px solid var(--line)}
+    .metric:last-child{border:0}
+    .metric strong{display:block;font-size:18px}.metric span{display:block;margin-top:5px;color:var(--muted);font-size:11px}
+    .hero-bottom{height:64px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);font-size:11px;color:#bbc0bd}
+
+    .trail-svg,.cursor-layer{position:fixed;inset:0;pointer-events:none}
+    .trail-svg{z-index:78;width:100%;height:100%}
+    .trail-svg path{fill:none;stroke:#fff;stroke-width:1;stroke-dasharray:2 6;stroke-linecap:round}
+    .cursor-layer{z-index:80;overflow:hidden}
+    .agent-cursor{position:absolute;left:0;top:0;width:14px;height:18px;will-change:transform}
+    .agent-cursor svg{display:block;width:14px;height:18px;overflow:visible;transform-origin:2px 2px}
+    .phase-orb,.scan-center-icon{position:fixed;z-index:79;width:40px;height:40px;border:1px solid var(--green);border-radius:50%;display:grid;place-items:center;background:var(--green);color:#08130d;font-size:20px;pointer-events:none;box-shadow:0 0 18px rgba(47,227,154,.22)}
+    .phase-orb{top:94px;right:28px}
+    .scan-overlay{position:fixed;z-index:76;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.42);opacity:0;pointer-events:none;transition:opacity .35s}
+    .scan-center-icon{left:50%;top:50%;transform:translate(-50%,-50%);background:var(--green)}
+    .scan-card{position:absolute;left:50%;top:calc(50% + 78px);transform:translateX(-50%);width:min(320px,calc(100% - 40px));padding:14px 16px;border:1px solid #284435;background:rgba(8,12,10,.9);color:#eafff3}
+    .scan-card p{margin:0 0 12px;text-align:center;font:11px "IBM Plex Mono",monospace;letter-spacing:.04em}
+    .scan-progress{height:3px;background:#1a2a21}.scan-progress i{display:block;width:0;height:100%;background:var(--green)}
+    .replay-corner{position:fixed;z-index:95;right:24px;bottom:72px;border:1px solid #34463a;padding:8px 12px;background:rgba(10,15,12,.92);color:#eafff3;font:10px "IBM Plex Mono",monospace;cursor:pointer}
+    .replay-corner:hover{border-color:var(--green);color:var(--green)}
+    .agent-footer{position:fixed;z-index:90;bottom:0;left:0;right:0;height:54px;border-top:1px solid var(--line);background:rgba(8,9,10,.94);backdrop-filter:blur(12px)}
+    .agent-footer-inner{width:min(1180px,calc(100% - 40px));height:100%;margin:auto;display:flex;align-items:center;gap:12px;font:10px "IBM Plex Mono",monospace;color:#aeb3b0}
+    .progress{flex:1;height:3px;background:#25292b}.progress i{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--orange),var(--orange2));transition:width .1s linear}
+
+    .section{padding:110px 0;border-bottom:1px solid var(--line)}
+    .section-index{display:flex;align-items:center;gap:12px;color:var(--cyan);font:12px "IBM Plex Mono",monospace;margin-bottom:18px}
+    .section-index::after{content:"";width:44px;height:1px;background:var(--cyan)}
+    .section-title{font-family:Anton,sans-serif;font-size:clamp(48px,7vw,92px);line-height:.92;text-transform:uppercase;letter-spacing:-.025em;margin:0 0 48px;max-width:1000px}
+
+    .project-tools{display:flex;align-items:center;gap:10px;margin-bottom:20px}
+    .filters{display:flex;gap:8px}
+    .filter,.search{height:44px;border:1px solid var(--line);background:var(--panel);color:#d9ddda}
+    .filter{padding:0 14px;cursor:pointer;font-size:12px}
+    .filter.active{border-color:var(--orange);color:#fff}
+    .search{margin-left:auto;width:220px;padding:0 13px}
+    .all-projects{height:44px;margin-left:4px;color:#d9ddda;font-size:12px;border:0;background:transparent}
+    .project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .project-card{min-height:430px;border:1px solid var(--line);background:var(--panel);overflow:hidden;cursor:pointer;transition:.25s ease}
+    .project-card:hover{transform:translateY(-6px);border-color:#454b4d}
+    .project-head{height:62px;padding:14px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;color:#afb5b2;font-size:11px}
+    .project-head strong{font-family:Anton,sans-serif;font-size:38px;line-height:.7;color:var(--orange)}
+    .project-body{padding:20px}
+    .project-body h3{margin:0 0 4px;font-size:20px}.project-body .category{color:var(--muted);font-size:11px}
+    .project-link{display:inline-block;margin-top:14px;color:var(--orange2);font:700 11px "IBM Plex Mono",monospace}
+    .preview{margin-top:18px;height:290px;border:1px solid var(--line);background:#0b0d0f;position:relative;overflow:hidden}
+
+    .sales-preview{padding:16px}.sales-top{display:flex;justify-content:space-between;font-size:10px;color:#aab0ad}.sales-value{margin:14px 0 8px;font-size:24px;font-weight:700}.chart-bars{height:105px;display:flex;align-items:flex-end;gap:8px;border-bottom:1px solid #303438;padding:0 8px}.chart-bars i{display:block;flex:1;background:linear-gradient(#8bf2c2,#2fe39a);height:var(--h)}.orders{margin-top:14px}.order{height:34px;border-top:1px solid #24282b;display:flex;align-items:center;justify-content:space-between;font-size:9px}.agent-switch{margin-top:10px;height:42px;border:1px solid #303438;display:flex;align-items:center;justify-content:space-between;padding:0 10px;font-size:10px}.toggle{width:38px;height:20px;border-radius:20px;background:var(--green);position:relative}.toggle::after{content:"";position:absolute;width:14px;height:14px;border-radius:50%;background:#fff;right:3px;top:3px}
+    .phone-preview{display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#171b1b,#0b0d0e)}.phone{width:170px;height:270px;border:7px solid #25292b;border-radius:22px;background:#e7e2d7;color:#171915;padding:18px 10px}.phone h4{margin:40px 0 12px;font-size:17px}.phone .bubble{background:#fff;padding:9px;border-radius:8px;font-size:9px;margin:8px 0}.phone .cta{height:32px;display:flex;align-items:center;justify-content:center;border-radius:5px;background:var(--green);color:#092314;font-weight:800;font-size:10px}
+    .meter-preview{padding:16px}.meter-preview .value{font-size:28px;font-weight:800;margin:8px 0}.meter-bars{height:122px;display:flex;align-items:flex-end;gap:7px}.meter-bars i{display:block;flex:1;background:#22a6ca;height:var(--h)}.meter-table{margin-top:12px;border-top:1px solid #313638}.meter-table div{height:24px;border-bottom:1px solid #313638;display:flex;justify-content:space-between;align-items:center;font-size:8px}
+
+    .stack-strip{display:grid;grid-template-columns:repeat(9,1fr);gap:8px;margin-top:52px}
+    .stack-box{aspect-ratio:192/92;border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;background:var(--panel);font-size:11px}.stack-box svg{width:25px;height:25px;display:block;filter:grayscale(.82) saturate(.38) brightness(.88);opacity:.86}.stack-box strong{font-size:12px}
+
+    .about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:70px}
+    .about-copy{font-size:23px;line-height:1.55;color:#dde1de}.about-copy strong{color:#fff}
+    .credentials{border-top:1px solid var(--line)}
+    .credential{display:grid;grid-template-columns:120px 1fr;padding:18px 0;border-bottom:1px solid var(--line);font-size:12px}.credential span{color:var(--muted)}
+    .services{margin-top:48px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.service{min-height:140px;padding:18px;border:1px solid var(--line);background:var(--panel);font-size:12px}.service strong{display:block;margin-top:44px;font-size:15px}
+    .timeline{margin-top:70px;display:grid;grid-template-columns:190px 1fr;gap:24px}.timeline-title{font-family:Anton,sans-serif;text-transform:uppercase;font-size:26px}.steps{border-left:1px solid var(--line)}.step{min-height:120px;padding:5px 0 35px 28px;position:relative}.step::before{content:attr(data-step);position:absolute;left:-18px;top:0;width:36px;height:36px;border:1px solid var(--line);border-radius:50%;background:var(--bg);display:flex;align-items:center;justify-content:center;color:var(--orange);font:10px "IBM Plex Mono",monospace}.step h3{margin:2px 0 8px}.step p{margin:0;color:var(--muted);max-width:680px;font-size:13px;line-height:1.6}
+    .quote-card{margin-top:40px;min-height:260px;padding:38px;background:linear-gradient(135deg,#2fe39a,#176c4b);color:#06140d;font-family:Anton,sans-serif;text-transform:uppercase;font-size:clamp(34px,5vw,64px);line-height:1.05}
+
+    .trajectory-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.trajectory-card{min-height:180px;border:1px solid var(--line);padding:24px;background:var(--panel)}.trajectory-card span{color:var(--orange);font:11px "IBM Plex Mono",monospace}.trajectory-card h3{font-size:24px;margin:48px 0 8px}.trajectory-card p{margin:0;color:var(--muted);font-size:13px}
+    .contact{display:grid;grid-template-columns:1fr 1fr;gap:30px}.contact h2{margin:0;font-family:Anton,sans-serif;text-transform:uppercase;font-size:clamp(62px,8vw,110px);line-height:.88}.contact h2 span{color:var(--orange)}.contact-links{align-self:end}.contact-link{height:70px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;font-size:18px}
+
+
+    /* ===== Fase de montagem: wireframes, copiar e colar ===== */
+    .build-layer{position:fixed;inset:0;z-index:77;pointer-events:none;overflow:hidden}
+    .bw-box{position:fixed;left:0;top:0;border:1px solid #3b82f6;background:rgba(148,163,184,.14);transform-origin:center;will-change:left,top,width,height}
+    .bw-box.ghost{background:rgba(148,163,184,.22);border-style:dashed}
+    .bw-box i{position:absolute;width:6px;height:6px;margin:-3px 0 0 -3px;background:#fff;border:1px solid #3b82f6}
+    .bw-box i:nth-child(1){left:0;top:0}.bw-box i:nth-child(2){left:50%;top:0}.bw-box i:nth-child(3){left:100%;top:0}
+    .bw-box i:nth-child(4){left:0;top:50%}.bw-box i:nth-child(5){left:100%;top:50%}
+    .bw-box i:nth-child(6){left:0;top:100%}.bw-box i:nth-child(7){left:50%;top:100%}.bw-box i:nth-child(8){left:100%;top:100%}
+    .bw-tag{position:absolute;left:50%;top:100%;transform:translate(-50%,8px);padding:2px 6px;background:var(--cyan);color:#04131a;font:9px "IBM Plex Mono",monospace;white-space:nowrap}
+    .pre-build .build-block{opacity:0}
+    .bw-hide{opacity:0!important}
+    .bw-fade{animation:bwIn .3s ease both}
+    @keyframes bwIn{from{opacity:0}to{opacity:1}}
+
+
+
+    /* ===== Stack: ícones em vidro escuro, translúcidos, com brilho na cor de cada ferramenta ===== */
+    .stack-strip{grid-template-columns:repeat(5,1fr)}
+    .stack-box{--c:var(--orange);position:relative;overflow:hidden;gap:8px;border:1px solid rgba(255,255,255,.06);background:linear-gradient(150deg,rgba(255,255,255,.04),rgba(255,255,255,.008) 55%),rgba(7,8,9,.78);box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 8px 24px rgba(0,0,0,.4);backdrop-filter:blur(6px);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+    .stack-box::before{content:"";position:absolute;inset:auto -20% -60% -20%;height:90%;background:radial-gradient(closest-side,var(--c),transparent);opacity:.04;transition:opacity .25s ease;pointer-events:none}
+    .stack-box svg{position:relative;width:32px;height:32px;color:color-mix(in srgb,var(--c) 28%,#7c8380);filter:none;opacity:.8;transition:color .25s ease,filter .25s ease,opacity .25s ease}
+    .stack-box strong{position:relative;font-size:12px;font-weight:500;color:#8f9693;letter-spacing:.02em;transition:color .25s ease}
+    .stack-box:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--c) 45%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 12px 30px color-mix(in srgb,var(--c) 16%,transparent)}
+    .stack-box:hover svg{color:var(--c);opacity:1;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--c) 50%,transparent))}
+    .stack-box:hover strong{color:#e6e9e7}
+    .stack-box:hover::before{opacity:.2}
+
+    /* ===== Foto 3D do hero (inclina com o mouse/dedo) ===== */
+    .hero-photo.p3d{overflow:visible;border:0;background:none;box-shadow:none}
+    .hero-photo.p3d figcaption{z-index:5}
+    .hero-grid{pointer-events:none}.hero-grid>*{pointer-events:auto}
+    .p3d-stage{width:100%;height:100%;perspective:900px;touch-action:pan-y}
+    .p3d-card{--rx:0deg;--ry:0deg;--gx:50%;--gy:50%;position:relative;width:100%;height:100%;transform-style:preserve-3d;transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .12s ease-out}
+    .p3d-card.p3d-rest{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+    .p3d-layer{position:absolute;inset:0;border-radius:16px}
+    .p3d-shadow{transform:translateZ(-60px) scale(.92);background:rgba(47,227,154,.35);filter:blur(30px)}
+    .p3d-frame{transform:translateZ(-18px) scale(1.04);border:1.5px solid rgba(47,227,154,.55);box-shadow:0 0 28px rgba(47,227,154,.25)}
+    .p3d-photo{transform:translateZ(0);box-shadow:0 30px 60px rgba(0,0,0,.6)}
+    .p3d-glare{transform:translateZ(1px);background:radial-gradient(circle at var(--gx) var(--gy),rgba(255,255,255,.28),transparent 45%);mix-blend-mode:soft-light}
+    .p3d-edge{transform:translateZ(30px) scale(.96);border:1px solid rgba(217,245,232,.18)}
+    @media (prefers-reduced-motion:reduce){.p3d-card{transition:none}}
+
+    @media(max-width:900px){
+      .nav-links a:not(.active){display:none}.nav-links{gap:12px}.nav-cta{display:none}
+      .hero{min-height:720px}.hero-word{top:72px;right:4%;font-size:22vw}.hero-photo{top:200px;right:7%;width:170px;height:205px}.hero-grid{grid-template-columns:1fr;align-items:end}.hero-copy{padding-bottom:80px}.hero-metrics{width:340px}.hero-desc{max-width:420px}
+      .project-grid{grid-template-columns:1fr}.project-card{min-height:400px}.project-tools{flex-wrap:wrap}.search{margin-left:0}.all-projects{margin-left:auto}
+      .stack-strip{grid-template-columns:repeat(3,1fr)}.about-grid,.contact{grid-template-columns:1fr}.services{grid-template-columns:repeat(2,1fr)}.trajectory-grid{grid-template-columns:1fr}
+    }
+    @media(max-width:560px){
+      .container,.nav-inner,.agent-footer-inner{width:min(100% - 28px,1180px)}.nav-links{display:none}
+      .hero{padding-top:38px}.hero-word{top:70px;right:3%;font-size:20vw}.hero-photo{top:185px;right:5%;width:135px;height:165px}.hero-grid{min-height:610px}.hero-copy{padding-bottom:116px}.hero h1{font-size:48px}.hero-role{font-size:15px}.hero-desc{font-size:13px}.hero-metrics{position:absolute;bottom:60px;right:0;width:100%}.hero-bottom{font-size:9px}
+      .agent-footer-inner{gap:8px}.agent-footer-inner>span:first-child{max-width:98px}.agent-footer-inner>span:nth-of-type(2){max-width:88px;text-align:right}.replay-corner{padding:7px 8px}
+      .section{padding:76px 0}.section-title{font-size:48px}.project-tools{display:grid}.filters{overflow-x:auto}.search{width:100%}.all-projects{display:none}
+      .stack-strip{grid-template-columns:repeat(2,1fr)}.services{grid-template-columns:1fr}.timeline{grid-template-columns:1fr}.timeline-title{margin-bottom:12px}.quote-card{min-height:220px;padding:24px}.contact h2{font-size:64px}
+    }
+  </style>
+  <style>
+    /* Foto embutida (base64) da Foto_3D.html. Para trocar a foto, substitua só este bloco. */
+    .p3d-photo{background:url(data:image/jpeg;base64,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) center/cover}
+  </style>
+  <style>
+    /* ===== Responsivo: celular, tablet e PC ===== */
+    body{padding-bottom:54px}
+    :focus-visible{outline:2px solid var(--green);outline-offset:3px}
+    .nav-toggle{display:none;width:44px;height:44px;border:1px solid var(--line);background:var(--panel);color:#fff;font:20px/1 "IBM Plex Mono",monospace;cursor:pointer;align-items:center;justify-content:center}
+    .nav-links .nav-links-cta{display:none}
+    @media(max-width:900px){
+      .nav-toggle{display:flex}
+      .nav-links{position:absolute;top:78px;left:0;right:0;display:none;flex-direction:column;align-items:stretch;gap:0;padding:6px 20px 14px;background:rgba(8,9,10,.97);border-bottom:1px solid var(--line)}
+      .nav.open .nav-links{display:flex}
+      .nav-links a,.nav-links a:not(.active){display:block;padding:15px 4px;border-bottom:1px solid rgba(255,255,255,.06);font-size:15px}
+      .nav-links a.active::before{left:-12px;top:22px}
+      .nav-links a.nav-links-cta:not(.active){color:var(--green);border-bottom:0}
+      .hero{min-height:0}
+      .hero-grid{min-height:0}
+      .hero-copy{padding-top:calc(38vw + 24px);padding-bottom:36px}
+      .hero-photo{top:calc(38vw + 24px)}
+      .hero-metrics{justify-self:stretch;width:100%}
+    }
+    @media(max-width:560px){
+      .hero-word{top:66px}
+      .hero-photo{top:calc(44vw + 20px);left:0;right:0;margin:0 auto;width:148px;height:182px}
+      .hero-copy{padding-top:calc(44vw + 20px + 182px + 24px);padding-bottom:30px}
+      .hero-metrics{position:static;margin-top:8px}
+      .replay-corner{right:12px;bottom:64px}
+      .nav-links{padding-left:14px;padding-right:14px}
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav" aria-label="Navegação principal">
+    <div class="nav-inner">
+      <a class="logo" href="#top"><span class="first-name">Rafael</span> <span class="last-name">Santana</span></a>
+      <div class="nav-links" id="nav-links">
+        <a href="#projetos" class="active">Projetos</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#trajetoria">Trajetória</a>
+        <a href="#contato">Contato</a>
+        <a href="#contato" class="nav-links-cta">Vamos conversar ↗</a>
+      </div>
+      <a class="nav-cta" href="#contato">Vamos conversar ↗</a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-links">☰</button>
+    </div>
+  </nav>
+
+  <main class="build-root" id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-word display build-block">Portfólio<span class="dot">.</span></div>
+        <figure class="hero-photo p3d build-block">
+          <div class="p3d-stage" id="p3d-stage">
+            <div class="p3d-card p3d-rest" id="p3d-card">
+              <div class="p3d-layer p3d-shadow"></div>
+              <div class="p3d-layer p3d-frame"></div>
+              <div class="p3d-layer p3d-photo" role="img" aria-label="Retrato de Rafael Santana em 3D"></div>
+              <div class="p3d-layer p3d-glare"></div>
+              <div class="p3d-layer p3d-edge"></div>
+            </div>
+          </div>
+          <figcaption>RAFAEL SANTANA</figcaption>
+        </figure>
+        <div class="hero-grid">
+          <div class="hero-copy build-block timeline-block">
+            <p class="hero-kicker mono">Olá, eu sou Rafael.</p>
+            <h1>Analista de dados<br><span>& automação de IA</span></h1>
+            <p class="hero-role">Dados e automação de IA.</p>
+            <p class="hero-desc">Uso dados para encontrar padrões e construo interfaces que tornam a informação mais clara e útil. Minha transição une análise, código e uma visão prática de sistemas.</p>
+            <div class="hero-actions">
+              <a class="btn-orange" href="#projetos">Ver projetos ↓</a>
+              <span class="available mono">Disponível para novos projetos</span>
+            </div>
+          </div>
+          <div class="hero-metrics build-block">
+            <div class="metric"><strong>Dados</strong><span>análise e visualização</span></div>
+            <div class="metric"><strong>Dev</strong><span>código e interfaces web</span></div>
+          </div>
+        </div>
+        <div class="hero-bottom mono"><span>Ver um caso por dentro</span><span>Ipatinga / Minas Gerais</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="projetos">
+      <div class="container">
+        <div class="section-index build-block">01 / PROJETOS SELECIONADOS</div>
+        <h2 class="section-title build-block">Projetos com dados e código<span class="dot">.</span></h2>
+        <div class="project-tools build-block">
+          <div class="filters" aria-label="Filtros de projeto">
+            <button class="filter active" data-filter="Todos">Todos</button>
+            <button class="filter" data-filter="Web">Web</button>
+            <button class="filter" data-filter="Python">Python</button>
+            <button class="filter" data-filter="Dados">Dados</button>
+          </div>
+          <input class="search" id="project-search" type="search" placeholder="Nome ou categoria" aria-label="Buscar projetos">
+          <button class="all-projects">Todos os projetos →</button>
+        </div>
+        <div class="project-grid timeline-block" id="project-grid">
+          <article class="project-card build-block" data-category="Web" data-name="Champions League">
+            <div class="project-head"><strong>01</strong><span>WEB</span></div>
+            <div class="project-body">
+              <h3>Champions League</h3><div class="category">Página esportiva responsiva em HTML</div>
+              <div class="preview sales-preview">
+                <div class="sales-top"><span>Competições</span><span>UCL</span></div>
+                <div class="sales-value">UCL</div>
+                <div class="chart-bars"><i style="--h:45%"></i><i style="--h:72%"></i><i style="--h:58%"></i><i style="--h:88%"></i><i style="--h:64%"></i><i style="--h:96%"></i></div>
+                <div class="orders"><div class="order"><span>Times</span><b>32</b></div><div class="order"><span>Partidas</span><b>125</b></div></div>
+                <a class="project-link" href="https://github.com/RafaelS26/champions-league" target="_blank" rel="noreferrer">Ver no GitHub ↗</a>
+              </div>
+            </div>
+          </article>
+          <article class="project-card build-block" data-category="Dados Python" data-name="ID Analytics 2024">
+            <div class="project-head"><strong>02</strong><span>DADOS</span></div>
+            <div class="project-body">
+              <h3>ID Analytics</h3><div class="category">Análise de dados em Python</div>
+              <div class="preview meter-preview">
+                <small>Indicadores</small><div class="value">18 indicadores</div>
+                <div class="meter-bars"><i style="--h:34%"></i><i style="--h:51%"></i><i style="--h:46%"></i><i style="--h:78%"></i><i style="--h:68%"></i><i style="--h:92%"></i></div>
+                <div class="meter-table"><div><span>Limpeza</span><b>Python</b></div><div><span>Visualização</span><b>Dados</b></div></div>
+                <a class="project-link" href="https://github.com/RafaelS26/ID_Analytics_2024" target="_blank" rel="noreferrer">Ver no GitHub ↗</a>
+              </div>
+            </div>
+          </article>
+          <article class="project-card build-block" data-category="Dados SQL" data-name="Loja de Informática SQL">
+            <div class="project-head"><strong>03</strong><span>SQL</span></div>
+            <div class="project-body">
+              <h3>Loja de Informática SQL</h3><div class="category">Views e consultas para análise comercial</div>
+              <div class="preview meter-preview">
+                <small>Consultas SQL</small><div class="value">Dados da loja</div>
+                <div class="meter-bars"><i style="--h:34%"></i><i style="--h:51%"></i><i style="--h:46%"></i><i style="--h:78%"></i><i style="--h:68%"></i><i style="--h:92%"></i></div>
+                <div class="meter-table"><div><span>Views</span><b>SQL</b></div><div><span>Análise</span><b>Dados</b></div></div>
+                <a class="project-link" href="https://github.com/RafaelS26/loja_informatica_sql" target="_blank" rel="noreferrer">Ver no GitHub ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="stack-strip timeline-block" aria-label="Stack tecnológica">
+          <div class="stack-box build-block" style="--c:#5aa9ff"><svg viewBox="0 0 32 32" role="img" aria-label="Ícone Python" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16V9a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1a3 3 0 0 1-3 3H11a3 3 0 0 0-3 3z" fill="currentColor" fill-opacity=".16"/><circle cx="14" cy="8.2" r="1" fill="currentColor" stroke="none"/><g transform="rotate(180 16 16)"><path d="M8 16V9a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1a3 3 0 0 1-3 3H11a3 3 0 0 0-3 3z" fill="currentColor" fill-opacity=".1" stroke-opacity=".6"/><circle cx="14" cy="8.2" r="1" fill="currentColor" fill-opacity=".6" stroke="none"/></g></svg><strong>Python</strong></div>
+          <div class="stack-box build-block" style="--c:#7fa8ff"><svg viewBox="0 0 32 32" role="img" aria-label="Ícone SQL, elefante" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10.6 9.2C5 6.4 2.6 11.6 4.6 16.6c1.3 3.2 4.2 3.6 6 2" fill="currentColor" fill-opacity=".14"/><path d="M21.4 9.2c5.6-2.8 8 2.4 6 7.4-1.3 3.2-4.2 3.6-6 2" fill="currentColor" fill-opacity=".14"/><path d="M16 4.5c-3.6 0-6 2.5-6 6.2V15c0 2.3 1.2 3.6 3 4.2v5.3a2.5 2.5 0 0 0 5 0V19.2c1.8-.6 3-1.9 3-4.2v-4.3c0-3.700-2.400-6.200-6-6.200z" fill="currentColor" fill-opacity=".16"/><circle cx="13.2" cy="12" r=".9" fill="currentColor" stroke="none"/><circle cx="18.8" cy="12" r=".9" fill="currentColor" stroke="none"/></svg><strong>SQL</strong></div>
+          <div class="stack-box build-block" style="--c:#f2c811"><svg viewBox="0 0 32 32" role="img" aria-label="Ícone Power BI" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="17" width="5.5" height="9" rx="1.6" fill="currentColor" fill-opacity=".18"/><rect x="13.2" y="11" width="5.5" height="15" rx="1.6" fill="currentColor" fill-opacity=".18"/><rect x="21.5" y="5" width="5.5" height="21" rx="1.6" fill="currentColor" fill-opacity=".18"/></svg><strong>Power BI</strong></div>
+          <div class="stack-box build-block" style="--c:#3ddc84"><svg viewBox="0 0 32 32" role="img" aria-label="Ícone Excel" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="22" height="24" rx="3.5" fill="currentColor" fill-opacity=".12"/><path d="M12 11l8 10M20 11l-8 10"/><path d="M5 9h22" stroke-opacity=".35"/></svg><strong>Excel</strong></div>
+          <div class="stack-box build-block" style="--c:#c4a1ff"><svg viewBox="0 0 32 32" role="img" aria-label="Ícone Pandas" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="4" height="16" rx="1.2" fill="currentColor" fill-opacity=".18"/><rect x="14" y="4" width="4" height="20" rx="1.2" fill="currentColor" fill-opacity=".18"/><rect x="20" y="8" width="4" height="16" rx="1.2" fill="currentColor" fill-opacity=".18"/><path d="M8 27.500h4M14 27.500h4M20 27.500h4" stroke-opacity=".55"/></svg><strong>Pandas</strong></div>
+          <div class="stack-box build-block" style="--c:#f7df1e"><svg viewBox="0 0 32 32" role="img" aria-label="Ícone JavaScript" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="24" height="24" rx="4" fill="currentColor" fill-opacity=".1"/><path d="M13.500 14v7.200a2.300 2.300 0 0 1-4 1.400M23 15.500c-1.200-1.500-4-1.300-4 .6 0 2.700 4.500 1.600 4.500 4.500 0 2-3 2.600-4.500.8"/></svg><strong>JavaScript</strong></div>
+          <div class="stack-box build-block" style="--c:#ff7a45"><svg viewBox="0 0 32 32" role="img" aria-label="Ícone HTML" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 10l-6 6 6 6M21 10l6 6-6 6" /><path d="M18 7l-4 18" stroke-opacity=".8"/></svg><strong>HTML</strong></div>
+          <div class="stack-box build-block" style="--c:#4aa8ff"><svg viewBox="0 0 32 32" role="img" aria-label="Ícone CSS" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.500c-3.200 0-3.500 1.800-3.500 4v3c0 2.200-1 3.600-3 4.500 2 .9 3 2.300 3 4.500v3c0 2.200.3 4 3.500 4"/><path d="M20 4.500c3.200 0 3.500 1.800 3.500 4v3c0 2.200 1 3.600 3 4.500-2 .9-3 2.300-3 4.500v3c0 2.200-.3 4-3.500 4"/><circle cx="16" cy="16" r="1.300" fill="currentColor" stroke="none"/></svg><strong>CSS</strong></div>
+          <div class="stack-box build-block" style="--c:#ff6a4d"><svg viewBox="0 0 32 32" role="img" aria-label="Ícone Git" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="2.800" fill="currentColor" fill-opacity=".2"/><circle cx="9" cy="25" r="2.800" fill="currentColor" fill-opacity=".2"/><circle cx="23.500" cy="13" r="2.800" fill="currentColor" fill-opacity=".2"/><path d="M9 9.800v12.400M9 20v-1.500a5.500 5.500 0 0 1 5.500-5.500h5.200"/></svg><strong>Git</strong></div>
+          <div class="stack-box build-block" style="--c:#2fe39a"><svg viewBox="0 0 32 32" role="img" aria-label="Ícone IA" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4c1 7 3.500 9.500 10.500 10.500C17.500 15.500 15 18 14 25c-1-7-3.500-9.500-10.500-10.500C10.500 13.500 13 11 14 4z" fill="currentColor" fill-opacity=".16"/><path d="M25 22.500c.4 2 1 2.600 3 3-2 .4-2.600 1-3 3-.4-2-1-2.600-3-3 2-.4 2.600-1 3-3z" fill="currentColor" fill-opacity=".3"/></svg><strong>IA / LLMs</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sobre">
+      <div class="container">
+        <div class="section-index build-block">02 / POR TRÁS DO CÓDIGO</div>
+        <h2 class="section-title build-block">Dados e <span style="color:var(--orange)">automação de IA.</span></h2>
+        <div class="about-grid timeline-block">
+          <p class="about-copy build-block"><strong>Sou Rafael Santana, analista de dados ampliando minha atuação para automação de IA.</strong> Transformo dados em decisões e construo soluções práticas que conectam análise, código e automação inteligente.</p>
+          <div class="credentials build-block">
+            <div class="credential"><span>Dados</span><b>Python, SQL e Power BI</b></div>
+            <div class="credential"><span>Automação de IA</span><b>Python, integrações e fluxos inteligentes</b></div>
+            <div class="credential"><span>Desenvolvimento</span><b>JavaScript, HTML e CSS</b></div>
+          </div>
+        </div>
+        <div class="services build-block">
+          <div class="service">01<span></span><strong>Análise de dados</strong></div>
+          <div class="service">02<span></span><strong>Dashboards e SQL</strong></div>
+          <div class="service">03<span></span><strong>Automação de IA</strong></div>
+          <div class="service">04<span></span><strong>Automação de relatórios</strong></div>
+        </div>
+        <div class="timeline build-block">
+          <div class="timeline-title">Do diagnóstico ao ar</div>
+          <div class="steps">
+            <div class="step" data-step="01"><h3>Entendimento</h3><p>Organizo o problema, as fontes de dados e a pergunta que precisa ser respondida.</p></div>
+            <div class="step" data-step="02"><h3>Exploração</h3><p>Limpo dados, testo padrões e encontro informações úteis para apoiar decisões.</p></div>
+            <div class="step" data-step="03"><h3>Construção</h3><p>Transformo os resultados em consultas, dashboards e interfaces funcionais.</p></div>
+            <div class="step" data-step="04"><h3>Entrega</h3><p>Valido o resultado e documento a solução para facilitar seu uso e evolução.</p></div>
+          </div>
+        </div>
+        <div class="quote-card build-block" id="typed-quote">“BOAS PERGUNTAS GERAM DECISÕES MELHOR INFORMADAS.”</div>
+      </div>
+    </section>
+
+    <section class="section" id="trajetoria">
+      <div class="container">
+        <div class="section-index build-block">03 / TRAJETÓRIA</div>
+        <h2 class="section-title build-block">Sempre construindo<span class="dot">.</span></h2>
+        <div class="trajectory-grid timeline-block">
+          <article class="trajectory-card build-block"><span>DADOS</span><h3>Projetos em análise</h3><p>Análises em Python, SQL e visualização de informações.</p></article>
+          <article class="trajectory-card build-block"><span>WEB</span><h3>Projetos web</h3><p>Construção de interfaces e experiências em HTML, CSS e JavaScript.</p></article>
+          <article class="trajectory-card build-block"><span>AUTOMAÇÃO</span><h3>Integração de processos</h3><p>Conectando dados, aplicações e fluxos de trabalho.</p></article>
+          <article class="trajectory-card build-block"><span>IA</span><h3>Automação inteligente</h3><p>Ampliando meus conhecimentos em automações e aplicações de IA.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contato">
+      <div class="container contact">
+        <h2 class="build-block">Vamos construir<span class="dot">.</span></h2>
+        <div class="contact-links build-block timeline-block">
+          <a class="contact-link" href="mailto:rafaael.sms@gmail.com"><span>rafaael.sms@gmail.com</span><b>↗</b></a>
+          <a class="contact-link" href="https://www.linkedin.com/in/rafael-santana-dados" target="_blank" rel="noreferrer"><span>LinkedIn</span><b>↗</b></a>
+          <a class="contact-link" href="https://github.com/RafaelS26" target="_blank" rel="noreferrer"><span>GitHub</span><b>↗</b></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <svg class="trail-svg" aria-hidden="true"><g id="trail-segments"></g></svg>
+  <div class="cursor-layer" id="cursor-layer" aria-hidden="true"></div>
+  <div class="phase-orb" aria-hidden="true">✳</div>
+  <div class="scan-overlay" id="scan-overlay" aria-hidden="true" aria-live="polite">
+    <div class="scan-center-icon" aria-hidden="true">✳</div>
+    <div class="scan-card">
+      <p>Escaneando a página…</p>
+      <div class="scan-progress"><i id="scan-progress"></i></div>
+    </div>
+  </div>
+  <button class="replay-corner" id="replay" type="button">Replay ↻</button>
+  <footer class="agent-footer">
+    <div class="agent-footer-inner">
+      <span id="agent-count">25 cursores · Fase 1/5</span>
+      <div class="progress"><i id="progress-bar"></i></div>
+      <span id="build-status" aria-live="polite">Enxame solto</span>
+    </div>
+  </footer>
+
+  <script>
+  // Ajuste aqui o enxame, os atrasos, a onda, os raios e a velocidade geral.
+  const CONFIG = {
+    cursorCount: 25,
+    followDelayMs: 60,
+    waveAmplitude: 70,
+    waveCycles: 1.5,
+    loopRadius: 80,
+    ringRadius: 60,
+    speed: 1,
+    ringRotationMs: 6000,
+    trailDurationMs: 1700,
+    phaseMs: { loose: 2000, queue: 4000, loop: 3000, ring: 3000, build: 9000, exit: 5200, spread: 900 },
+    // Depois da construção os cursores saem da página em fila. Troque para true para voltar ao ciclo infinito.
+    loopForever: false,
+    exitTravelMs: 2900,
+    // Fase de montagem: tempo de desenhar, copiar/colar e preencher cada bloco (ms).
+    buildDrawMs: 1000,
+    buildCopyMs: 900,
+    buildFillMs: 500,
+    buildBigFactor: 1.35,     // blocos grandes (cards) levam 1,35x mais tempo
+    buildBigHeight: 160,      // altura (px) a partir da qual o bloco é "grande"
+    buildGapMs: 380,
+    buildCopyGapSmallMs: 520, // intervalo entre cópias de itens pequenos (ícones)
+    buildCopyGapBigMs: 1000,  // intervalo entre cópias de cards
+    buildReadPauseMs: 1500,   // pausa para ler antes de a tela descer para a próxima parte
+    buildMaxBlocks: 90,
+    buildSectionPauseMs: 500,
+    scrollFollow: true,
+    queueGatherMs: 650,
+    loopEntryMs: 420,
+    loopDurationMs: 900,
+    freeMoveMinMs: 600,
+    freeMoveMaxMs: 1200
+  };
+
+  const cursorLayer = document.querySelector('#cursor-layer');
+  const trailGroup = document.querySelector('#trail-segments');
+  const phaseLabel = document.querySelector('#agent-count');
+  const phaseStatus = document.querySelector('#build-status');
+  const progressBar = document.querySelector('#progress-bar');
+  const scanOverlay = document.querySelector('#scan-overlay');
+  const scanProgress = document.querySelector('#scan-progress');
+  const replayButton = document.querySelector('#replay');
+  const cornerOrb = document.querySelector('.phase-orb');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cursorNodes = [];
+  const history = [];
+  const trailPaths = [];
+  const phaseDurations = [CONFIG.phaseMs.loose, CONFIG.phaseMs.queue, CONFIG.phaseMs.loop, CONFIG.phaseMs.ring, CONFIG.phaseMs.build, CONFIG.phaseMs.exit, CONFIG.phaseMs.spread];
+  const cycleLength = () => phaseDurations.slice(0, CONFIG.loopForever ? 7 : 6).reduce((total, duration) => total + duration, 0);
+  let cycleDuration = cycleLength();
+  const trailSegmentCount = 72;
+  const state = {
+    phase: 1,
+    phaseStart: 0,
+    cycleStart: 0,
+    queueStart: { x: 0, y: 0 },
+    queueFrom: [],
+    phaseAnchor: { x: 0, y: 0 },
+    lastLeader: { x: 0, y: 0, angle: 0 },
+    loopAngle: 0,
+    looseAgents: [],
+    spreadFrom: [],
+    spreadTo: [],
+    firstBuild: false,
+    progressBase: 0,
+    running: false,
+    userScrolled: false,
+    lastFollowAt: 0,
+    runStart: 0,
+    builtIn: 0
+  };
+
+  const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+  const lerp = (from, to, amount) => from + (to - from) * amount;
+  const easeInOut = value => value < .5 ? 2 * value * value : 1 - Math.pow(-2 * value + 2, 2) / 2;
+  const smoothStep = value => value * value * (3 - 2 * value);
+
+  function createCursor(index) {
+    const cursor = document.createElement('div');
+    cursor.className = 'agent-cursor';
+    cursor.innerHTML = '<svg viewBox="0 0 20 26" aria-hidden="true"><path d="M2 1v21l5.5-5.3 4.2 8.3 3.2-1.7-4.2-8.2 7.7-.5z" stroke="#101412" stroke-width="1.2" stroke-linejoin="round"/></svg>';
+    const colors = ['#22e5ff', '#f5f6f4', '#f5f6f4', '#f5f6f4', '#a8afb0', '#f5f6f4', '#f5f6f4'];
+    cursor.querySelector('path').setAttribute('fill', colors[index % colors.length]);
+    cursorLayer.appendChild(cursor);
+    cursorNodes.push(cursor);
+  }
+
+  function setCursorPosition(index, x, y, angle, smooth) {
+    const cursor = cursorNodes[index];
+    const previousAngle = Number(cursor.dataset.angle || angle);
+    const difference = Math.atan2(Math.sin(angle - previousAngle), Math.cos(angle - previousAngle));
+    const nextAngle = smooth ? previousAngle + difference * .28 : angle;
+    cursor.dataset.x = String(x);
+    cursor.dataset.y = String(y);
+    cursor.dataset.angle = String(nextAngle);
+    cursor.style.transform = `translate3d(${x}px,${y}px,0)`;
+    cursor.querySelector('svg').style.transform = `rotate(${nextAngle * 180 / Math.PI + 135}deg)`;
+  }
+
+  function currentPositions() {
+    return cursorNodes.map(cursor => ({ x: Number(cursor.dataset.x), y: Number(cursor.dataset.y) }));
+  }
+
+  function randomPoint() {
+    return { x: 14 + Math.random() * Math.max(1, innerWidth - 28), y: 18 + Math.random() * Math.max(1, innerHeight - 36) };
+  }
+
+  function initializeLooseAgents(now) {
+    state.looseAgents = currentPositions().map(position => {
+      const duration = CONFIG.freeMoveMinMs + Math.random() * (CONFIG.freeMoveMaxMs - CONFIG.freeMoveMinMs);
+      return { x: position.x, y: position.y, from: position, to: randomPoint(), start: now, duration, nextAt: now + duration + Math.random() * 180 };
+    });
+  }
+
+  function updateLoose(now, skip) {
+    state.looseAgents.forEach((agent, index) => {
+      if (skip && skip.has(index)) return;
+      if (now >= agent.nextAt) {
+        agent.from = { x: agent.x, y: agent.y };
+        agent.to = randomPoint();
+        agent.start = now;
+        agent.duration = (CONFIG.freeMoveMinMs + Math.random() * (CONFIG.freeMoveMaxMs - CONFIG.freeMoveMinMs)) / CONFIG.speed;
+        agent.nextAt = now + agent.duration + 100 + Math.random() * 180;
+      }
+      const progress = clamp((now - agent.start) / agent.duration, 0, 1);
+      const eased = easeInOut(progress);
+      agent.x = lerp(agent.from.x, agent.to.x, eased);
+      agent.y = lerp(agent.from.y, agent.to.y, eased);
+      const angle = Math.atan2(agent.to.y - agent.from.y, agent.to.x - agent.from.x);
+      setCursorPosition(index, agent.x, agent.y, angle, true);
+    });
+  }
+
+  function seedQueueHistory(now) {
+    history.length = 0;
+    const span = (CONFIG.cursorCount - 1) * CONFIG.followDelayMs;
+    const tailX = Math.max(12, state.queueStart.x - span * .15);
+    for (let offset = -span; offset <= 0; offset += 16) {
+      const amount = (offset + span) / span;
+      history.push({ time: now + offset, x: lerp(tailX, state.queueStart.x, amount), y: state.queueStart.y, angle: 0 });
+    }
+    state.lastLeader = { ...history[history.length - 1] };
+  }
+
+  function rememberLeader(now, point) {
+    const angle = Math.atan2(point.y - state.lastLeader.y, point.x - state.lastLeader.x);
+    const sample = { time: now, x: point.x, y: point.y, angle };
+    history.push(sample);
+    state.lastLeader = sample;
+    while (history.length > 2 && history[1].time < now - Math.max(CONFIG.trailDurationMs, CONFIG.cursorCount * CONFIG.followDelayMs + 200)) {
+      history.shift();
+    }
+  }
+
+  function historyPointAt(time) {
+    if (!history.length || time <= history[0].time) return history[0] || state.lastLeader;
+    let index = history.length - 1;
+    while (index > 0 && history[index].time > time) index -= 1;
+    const from = history[index];
+    const to = history[Math.min(index + 1, history.length - 1)];
+    const span = to.time - from.time;
+    const mix = span > 0 ? clamp((time - from.time) / span, 0, 1) : 0;
+    const angleDelta = Math.atan2(Math.sin(to.angle - from.angle), Math.cos(to.angle - from.angle));
+    return { x: lerp(from.x, to.x, mix), y: lerp(from.y, to.y, mix), angle: from.angle + angleDelta * mix };
+  }
+
+  function updateTrail(now) {
+    const recent = history.filter(point => point.time >= now - CONFIG.trailDurationMs);
+    if (recent.length < 2) {
+      trailPaths.forEach(path => { path.style.display = 'none'; });
+      return;
+    }
+    const stride = Math.max(1, Math.floor((recent.length - 1) / trailSegmentCount));
+    const samples = recent.filter((point, index) => index % stride === 0 || index === recent.length - 1);
+    samples.slice(1).forEach((point, index) => {
+      let path = trailPaths[index];
+      if (!path) {
+        path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        trailGroup.appendChild(path);
+        trailPaths.push(path);
+      }
+      const from = samples[index];
+      path.setAttribute('d', `M${from.x.toFixed(1)},${from.y.toFixed(1)} L${point.x.toFixed(1)},${point.y.toFixed(1)}`);
+      path.style.opacity = String(.3 * (index + 1) / (samples.length - 1));
+      path.style.display = '';
+    });
+    for (let index = samples.length - 1; index < trailPaths.length; index += 1) trailPaths[index].style.display = 'none';
+  }
+
+  function clearTrail() {
+    trailPaths.forEach(path => { path.style.display = 'none'; });
+  }
+
+  function cornerCenter() {
+    const rect = cornerOrb.getBoundingClientRect();
+    return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+  }
+
+  function queueLeader(elapsed) {
+    const gather = CONFIG.queueGatherMs;
+    const gatherProgress = clamp(elapsed / gather, 0, 1);
+    const xAtWave = state.queueStart.x + 60;
+    const x = elapsed < gather
+      ? state.queueStart.x + 60 * smoothStep(gatherProgress)
+      : lerp(xAtWave, innerWidth - 28, clamp((elapsed - gather) / (CONFIG.phaseMs.queue - gather), 0, 1));
+    const waveProgress = clamp((elapsed - gather) / (CONFIG.phaseMs.queue - gather), 0, 1);
+    const centerY = innerHeight * .5;
+    const y = elapsed < gather ? centerY : centerY + CONFIG.waveAmplitude * Math.sin(waveProgress * Math.PI * 2 * CONFIG.waveCycles);
+    return { x, y: clamp(y, 48, innerHeight - 48) };
+  }
+
+  function loopLeader(elapsed) {
+    const center = cornerCenter();
+    const orbitStart = { x: center.x + Math.cos(state.loopAngle) * CONFIG.loopRadius, y: center.y + Math.sin(state.loopAngle) * CONFIG.loopRadius };
+    if (elapsed < CONFIG.loopEntryMs) {
+      const progress = smoothStep(clamp(elapsed / CONFIG.loopEntryMs, 0, 1));
+      return { x: lerp(state.phaseAnchor.x, orbitStart.x, progress), y: lerp(state.phaseAnchor.y, orbitStart.y, progress) };
+    }
+    const orbitElapsed = elapsed - CONFIG.loopEntryMs;
+    if (orbitElapsed < CONFIG.loopDurationMs) {
+      const angle = state.loopAngle + Math.PI * 2 * orbitElapsed / CONFIG.loopDurationMs;
+      return { x: center.x + Math.cos(angle) * CONFIG.loopRadius, y: center.y + Math.sin(angle) * CONFIG.loopRadius };
+    }
+    const spiralDuration = CONFIG.phaseMs.loop - CONFIG.loopEntryMs - CONFIG.loopDurationMs;
+    const progress = clamp((orbitElapsed - CONFIG.loopDurationMs) / spiralDuration, 0, 1);
+    const eased = smoothStep(progress);
+    const screenCenter = { x: innerWidth / 2, y: innerHeight / 2 };
+    const movingCenter = { x: lerp(center.x, screenCenter.x, eased), y: lerp(center.y, screenCenter.y, eased) };
+    const radius = lerp(CONFIG.loopRadius, CONFIG.ringRadius, eased);
+    const angle = state.loopAngle + Math.PI * 2 + progress * Math.PI * 2;
+    return { x: movingCenter.x + Math.cos(angle) * radius, y: movingCenter.y + Math.sin(angle) * radius };
+  }
+
+  // Saída: os cursores se juntam, fazem uma onda e sobem em fila pelo canto superior direito, saindo da página.
+  function exitLeader(elapsed) {
+    const start = state.queueStart;
+    const gather = CONFIG.queueGatherMs;
+    if (elapsed < gather) return { x: start.x + 60 * smoothStep(elapsed / gather), y: start.y };
+    const p = clamp((elapsed - gather) / CONFIG.exitTravelMs, 0, 1);
+    const x = lerp(start.x + 60, innerWidth + 90, p);
+    const rise = smoothStep(clamp((p - .6) / .4, 0, 1));
+    const wave = Math.sin(p * Math.PI * 2 * 1.25) * CONFIG.waveAmplitude * (1 - p * .4) * (1 - rise);
+    return { x, y: lerp(start.y, -100, rise) + wave };
+  }
+
+  function finishExit(now) {
+    if (CONFIG.loopForever) { setPhase(7, now); return; }
+    state.phase = 8;
+    clearTrail();
+    phaseLabel.textContent = `Montada por ${CONFIG.cursorCount} cursores em ${state.builtIn.toFixed(1).replace('.', ',')} s`;
+    phaseStatus.textContent = 'Concluída';
+    progressBar.style.width = '100%';
+  }
+
+  function updateQueue(now, elapsed) {
+    const gathering = clamp(elapsed / CONFIG.queueGatherMs, 0, 1);
+    const eased = easeInOut(gathering);
+    cursorNodes.forEach((cursor, index) => {
+      const trailPoint = historyPointAt(now - index * CONFIG.followDelayMs);
+      if (elapsed < CONFIG.queueGatherMs) {
+        const from = state.queueFrom[index];
+        const x = lerp(from.x, trailPoint.x, eased);
+        const y = lerp(from.y, trailPoint.y, eased);
+        setCursorPosition(index, x, y, trailPoint.angle, true);
+      } else {
+        setCursorPosition(index, trailPoint.x, trailPoint.y, trailPoint.angle, true);
+      }
+    });
+  }
+
+  function updateRing(now, elapsed) {
+    const rotation = now * CONFIG.speed * Math.PI * 2 / CONFIG.ringRotationMs;
+    const center = { x: innerWidth / 2, y: innerHeight / 2 };
+    const progress = clamp(elapsed / CONFIG.phaseMs.ring, 0, 1);
+    cursorNodes.forEach((cursor, index) => {
+      const angle = rotation + Math.PI * 2 * index / CONFIG.cursorCount;
+      setCursorPosition(index, center.x + Math.cos(angle) * CONFIG.ringRadius, center.y + Math.sin(angle) * CONFIG.ringRadius, angle + Math.PI / 2, true);
+    });
+    scanOverlay.style.opacity = String(.48 * smoothStep(progress));
+    scanOverlay.setAttribute('aria-hidden', progress < .04 ? 'true' : 'false');
+    scanProgress.style.width = `${progress * 100}%`;
+  }
+
+  function updateSpread(elapsed) {
+    const progress = clamp(elapsed / CONFIG.phaseMs.spread, 0, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    cursorNodes.forEach((cursor, index) => {
+      const from = state.spreadFrom[index];
+      const to = state.spreadTo[index];
+      const x = lerp(from.x, to.x, eased);
+      const y = lerp(from.y, to.y, eased);
+      setCursorPosition(index, x, y, Math.atan2(to.y - from.y, to.x - from.x), true);
+    });
+  }
+
+
+  // ===== FASE 5: MONTAGEM =====
+  // Para cada bloco visível: um cursor DESENHA a caixa (arrasta do canto superior esquerdo ao inferior direito).
+  // Blocos repetidos (cards, ícones) são COPIADOS: nasce um "fantasma" do primeiro, o cursor o arrasta e COLA no lugar.
+  const buildLayer = document.createElement('div');
+  buildLayer.className = 'build-layer';
+  buildLayer.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(buildLayer);
+  let buildTasks = [];
+
+  function recomputeCycle() {
+    cycleDuration = cycleLength();
+  }
+
+  function cursorPoint(index) {
+    const cursor = cursorNodes[index];
+    return { x: Number(cursor.dataset.x), y: Number(cursor.dataset.y) };
+  }
+
+  function moveBuildCursor(index, x, y) {
+    x = clamp(x, 6, innerWidth - 16);
+    y = clamp(y, 70, innerHeight - 70);
+    const previous = cursorPoint(index);
+    const moved = Math.hypot(x - previous.x, y - previous.y);
+    const angle = moved > .6 ? Math.atan2(y - previous.y, x - previous.x) : Number(cursorNodes[index].dataset.angle || 0);
+    setCursorPosition(index, x, y, angle, true);
+  }
+
+  function makeBuildBox(ghost) {
+    const box = document.createElement('div');
+    box.className = ghost ? 'bw-box ghost' : 'bw-box';
+    box.innerHTML = '<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span class="bw-tag"></span>';
+    box.style.opacity = '0';
+    buildLayer.appendChild(box);
+    return box;
+  }
+
+  function placeBox(box, x, y, w, h, opacity, scale) {
+    const width = Math.max(0, w);
+    const height = Math.max(0, h);
+    box.style.left = `${x}px`;
+    box.style.top = `${y}px`;
+    box.style.width = `${width}px`;
+    box.style.height = `${height}px`;
+    box.style.opacity = String(opacity);
+    box.style.transform = `scale(${scale || 1})`;
+    box.querySelector('.bw-tag').textContent = `${Math.round(width)}×${Math.round(height)}`;
+  }
+
+  function revealBlock(task) {
+    if (task.revealed) return;
+    task.revealed = true;
+    task.el.classList.remove('bw-hide');
+    task.el.classList.add('bw-fade');
+    setTimeout(() => task.el.classList.remove('bw-fade'), 450);
+  }
+
+  function releaseCursor(index, now) {
+    const point = cursorPoint(index);
+    state.looseAgents[index] = { x: point.x, y: point.y, from: point, to: randomPoint(), start: now, duration: 900, nextAt: now + 900 + Math.random() * 180 };
+  }
+
+  function finishTask(task, now) {
+    if (task.box) task.box.remove();
+    task.box = null;
+    task.done = true;
+    revealBlock(task);
+    releaseCursor(task.cursor, now);
+  }
+
+  function cleanupBuild() {
+    buildTasks.forEach(task => { if (task.box) task.box.remove(); });
+    buildTasks = [];
+    buildLayer.innerHTML = '';
+    document.querySelectorAll('.bw-hide, .bw-fade').forEach(el => el.classList.remove('bw-hide', 'bw-fade'));
+  }
+
+  // Monta a PÁGINA INTEIRA, seção por seção, de cima para baixo. A rolagem acompanha o bloco que está sendo construído.
+  function startBuild() {
+    cleanupBuild();
+    const sections = [...document.querySelectorAll('section')];
+    const sectionOf = el => sections.indexOf(el.closest('section'));
+    const keyOf = el => `${sectionOf(el)}:${[...el.classList].find(name => name !== 'build-block') || 'bloco'}`;
+    const blocks = [...document.querySelectorAll('.build-block')].filter(el => {
+      if (el.querySelector('.build-block')) return false;
+      const r = el.getBoundingClientRect();
+      return r.width > 12 && r.height > 12;
+    }).slice(0, CONFIG.buildMaxBlocks);
+
+    const firstByKey = new Map();
+    const lastStartByKey = new Map();
+    let screenStart = 0;
+    let indexInScreen = 0;
+    let screenEnd = 0;
+    let anchor = null;
+    let previousSection = null;
+    buildTasks = blocks.map((el, k) => {
+      const section = sectionOf(el);
+      const rect = el.getBoundingClientRect();
+      const docTop = rect.top + scrollY;
+      const big = rect.height > CONFIG.buildBigHeight;
+      // Nova "tela": a rolagem vai descer. Espera o conteúdo anterior terminar e dá um tempo para ler.
+      const newScreen = anchor !== null && (section !== previousSection || docTop - anchor > innerHeight * .72);
+      if (anchor === null) anchor = docTop;
+      if (newScreen) {
+        screenStart = screenEnd + CONFIG.buildReadPauseMs + (section !== previousSection ? CONFIG.buildSectionPauseMs : 0);
+        indexInScreen = 0;
+        anchor = docTop;
+      }
+      previousSection = section;
+      const key = keyOf(el);
+      const sourceTask = firstByKey.get(key) || null;
+      const task = { el, key, section, sourceTask, type: sourceTask ? 'copy' : 'draw', cursor: k % CONFIG.cursorCount, box: null, from: null, done: false, revealed: false };
+      if (!sourceTask) firstByKey.set(key, task);
+      const factor = big ? CONFIG.buildBigFactor : 1;
+      task.dur = (task.type === 'copy' ? CONFIG.buildCopyMs : CONFIG.buildDrawMs) * factor;
+      task.start = screenStart + indexInScreen * CONFIG.buildGapMs;
+      indexInScreen += 1;
+      if (sourceTask) task.start = Math.max(task.start, sourceTask.start + sourceTask.dur + 40);
+      if (lastStartByKey.has(key)) task.start = Math.max(task.start, lastStartByKey.get(key) + (big ? CONFIG.buildCopyGapBigMs : CONFIG.buildCopyGapSmallMs));
+      lastStartByKey.set(key, task.start);
+      screenEnd = Math.max(screenEnd, task.start + task.dur + CONFIG.buildFillMs);
+      el.classList.add('bw-hide');
+      return task;
+    });
+    const end = screenEnd;
+    document.documentElement.classList.remove('pre-build');
+    phaseDurations[4] = blocks.length ? clamp(end + 900, 6000, 120000) : 1200;
+    recomputeCycle();
+  }
+
+  // A rolagem segue o bloco mais recente que começou a ser construído (suave, sem pulos).
+  function followBuild(now, elapsed) {
+    if (!CONFIG.scrollFollow || state.userScrolled) return;
+    let focus = null;
+    for (const task of buildTasks) if (elapsed >= task.start) focus = task;
+    if (!focus) return;
+    const maxScroll = document.documentElement.scrollHeight - innerHeight;
+    const docTop = focus.el.getBoundingClientRect().top + scrollY;
+    const target = clamp(docTop - innerHeight * .28, 0, Math.max(0, maxScroll));
+    const dt = clamp(now - (state.lastFollowAt || now), 0, 64);
+    state.lastFollowAt = now;
+    const diff = target - scrollY;
+    const next = Math.abs(diff) < 1 ? target : scrollY + diff * (1 - Math.exp(-dt / 420));
+    scrollTo({ top: next, behavior: 'instant' });
+  }
+
+  function updateBuild(now, elapsed) {
+    followBuild(now, elapsed);
+    const controlled = new Set();
+    buildTasks.forEach(task => {
+      const local = elapsed - task.start;
+      if (local < 0 || task.done) return;
+      controlled.add(task.cursor);
+      if (!task.box) {
+        task.box = makeBuildBox(task.type === 'copy');
+        task.from = cursorPoint(task.cursor);
+      }
+      const target = task.el.getBoundingClientRect();
+      const filling = local >= task.dur;
+      if (filling) revealBlock(task);
+
+      if (task.type === 'draw') {
+        const a = clamp(local / task.dur, 0, 1);
+        if (filling) {
+          placeBox(task.box, target.left, target.top, target.width, target.height, 1 - clamp((local - task.dur) / CONFIG.buildFillMs, 0, 1), 1);
+        } else if (a < .28) {
+          const p = easeInOut(a / .28);
+          moveBuildCursor(task.cursor, lerp(task.from.x, target.left, p), lerp(task.from.y, target.top, p));
+        } else if (a < .8) {
+          const p = easeInOut((a - .28) / .52);
+          const x = lerp(target.left, target.right, p);
+          const y = lerp(target.top, target.bottom, p);
+          placeBox(task.box, target.left, target.top, x - target.left, y - target.top, 1, 1);
+          moveBuildCursor(task.cursor, x, y);
+        } else {
+          const pop = 1 + .025 * Math.sin((a - .8) / .2 * Math.PI);
+          placeBox(task.box, target.left, target.top, target.width, target.height, 1, pop);
+          moveBuildCursor(task.cursor, target.right, target.bottom);
+        }
+      } else {
+        const source = task.sourceTask.el.getBoundingClientRect();
+        const a = clamp(local / task.dur, 0, 1);
+        if (filling) {
+          placeBox(task.box, target.left, target.top, target.width, target.height, 1 - clamp((local - task.dur) / CONFIG.buildFillMs, 0, 1), 1);
+        } else if (a < .2) {
+          const p = easeInOut(a / .2);
+          moveBuildCursor(task.cursor, lerp(task.from.x, source.left + source.width / 2, p), lerp(task.from.y, source.top + source.height / 2, p));
+        } else if (a < .85) {
+          const p = easeInOut((a - .2) / .65);
+          const mx = (source.left + target.left) / 2;
+          const my = Math.min(source.top, target.top) - 60;
+          const q = 1 - p;
+          const x = q * q * source.left + 2 * q * p * mx + p * p * target.left;
+          const y = q * q * source.top + 2 * q * p * my + p * p * target.top;
+          const w = lerp(source.width, target.width, p);
+          const h = lerp(source.height, target.height, p);
+          placeBox(task.box, x, y, w, h, .9, 1);
+          moveBuildCursor(task.cursor, x + w / 2, y + h / 2);
+        } else {
+          const pop = 1 + .04 * Math.sin((a - .85) / .15 * Math.PI);
+          placeBox(task.box, target.left, target.top, target.width, target.height, 1, pop);
+          moveBuildCursor(task.cursor, target.left + target.width / 2, target.top + target.height / 2);
+        }
+      }
+      if (local >= task.dur + CONFIG.buildFillMs) finishTask(task, now);
+    });
+    updateLoose(now, controlled);
+
+    const total = buildTasks.length || 1;
+    const done = buildTasks.filter(task => task.revealed).length;
+    phaseLabel.textContent = `${CONFIG.cursorCount} cursores · Fase 5/${phaseDurations.length} · ${done}/${total} camadas`;
+  }
+
+  function finishBuild() {
+    buildTasks.forEach(task => revealBlock(task));
+    cleanupBuild();
+  }
+
+  function setPhase(phase, now) {
+    state.phase = phase;
+    state.phaseStart = now;
+    const labels = ['Enxame solto', 'Fila ondulante', 'Laço e espiral', 'Escaneando a página…', 'Montando a página', 'Saindo da página', 'Dispersando'];
+    phaseLabel.textContent = `${CONFIG.cursorCount} cursores · Fase ${phase}/${phaseDurations.length}`;
+    phaseStatus.textContent = labels[phase - 1];
+    if (phase === 1) {
+      state.progressBase = 0;
+      state.cycleStart = now;
+      initializeLooseAgents(now);
+      history.length = 0;
+      clearTrail();
+      scanOverlay.style.opacity = '0';
+      scanOverlay.setAttribute('aria-hidden', 'true');
+      scanProgress.style.width = '0%';
+    } else if (phase === 2) {
+      state.queueFrom = currentPositions();
+      state.queueStart = { x: Math.min(240, innerWidth * .72), y: innerHeight / 2 };
+      const spacing = (CONFIG.cursorCount - 1) * CONFIG.followDelayMs;
+      const tailX = Math.max(12, state.queueStart.x - spacing * .15);
+      history.length = 0;
+      for (let offset = -spacing; offset <= 0; offset += 16) {
+        const amount = (offset + spacing) / spacing;
+        history.push({ time: now + offset, x: lerp(tailX, state.queueStart.x, amount), y: state.queueStart.y, angle: 0 });
+      }
+      state.lastLeader = { ...history[history.length - 1] };
+      clearTrail();
+    } else if (phase === 3) {
+      state.phaseAnchor = { x: state.lastLeader.x, y: state.lastLeader.y };
+      const center = cornerCenter();
+      state.loopAngle = Math.atan2(state.phaseAnchor.y - center.y, state.phaseAnchor.x - center.x);
+    } else if (phase === 4) {
+      history.length = 0;
+      clearTrail();
+      scanOverlay.style.opacity = '0';
+      scanOverlay.setAttribute('aria-hidden', 'false');
+      scanProgress.style.width = '0%';
+    } else if (phase === 5) {
+      initializeLooseAgents(now);
+      scanOverlay.style.opacity = '0';
+      scanOverlay.setAttribute('aria-hidden', 'true');
+      scanProgress.style.width = '0%';
+      state.userScrolled = false;
+      state.lastFollowAt = 0;
+      startBuild();
+      state.firstBuild = false;
+    } else if (phase === 6) {
+      state.builtIn = (now - state.runStart) / 1000;
+      if (!state.userScrolled) scrollTo({ top: 0, behavior: 'smooth' });
+      state.queueFrom = currentPositions();
+      state.queueStart = { x: Math.max(60, innerWidth * .16), y: innerHeight * .55 };
+      seedQueueHistory(now);
+      clearTrail();
+    } else if (phase === 7) {
+      state.spreadFrom = currentPositions();
+      state.spreadTo = cursorNodes.map(() => randomPoint());
+      scanOverlay.style.opacity = '0';
+      scanOverlay.setAttribute('aria-hidden', 'true');
+      scanProgress.style.width = '0%';
+    }
+  }
+
+  function updateProgress(now) {
+    const elapsed = clamp(now - state.phaseStart, 0, phaseDurations[state.phase - 1]);
+    const completed = phaseDurations.slice(0, state.phase - 1).reduce((total, duration) => total + duration, 0);
+    const base = state.progressBase;
+    progressBar.style.width = `${clamp((completed + elapsed - base) / (cycleDuration - base) * 100, 0, 100)}%`;
+  }
+
+  function animate(now) {
+    const elapsed = now - state.phaseStart;
+    if (state.phase === 1) {
+      if (elapsed >= CONFIG.phaseMs.loose) setPhase(2, now);
+      else updateLoose(now);
+    } else if (state.phase === 2) {
+      if (elapsed >= CONFIG.phaseMs.queue) setPhase(3, now);
+      else {
+        rememberLeader(now, queueLeader(elapsed));
+        updateQueue(now, elapsed);
+        updateTrail(now);
+      }
+    } else if (state.phase === 3) {
+      if (elapsed >= CONFIG.phaseMs.loop) setPhase(4, now);
+      else {
+        rememberLeader(now, loopLeader(elapsed));
+        updateQueue(now, elapsed);
+        updateTrail(now);
+      }
+    } else if (state.phase === 4) {
+      if (elapsed >= CONFIG.phaseMs.ring) setPhase(5, now);
+      else updateRing(now, elapsed);
+    } else if (state.phase === 5) {
+      if (elapsed >= phaseDurations[4]) {
+        finishBuild();
+        setPhase(6, now);
+      } else updateBuild(now, elapsed);
+    } else if (state.phase === 6) {
+      if (elapsed >= CONFIG.phaseMs.exit) finishExit(now);
+      else {
+        rememberLeader(now, exitLeader(elapsed));
+        updateQueue(now, elapsed);
+        updateTrail(now);
+      }
+    } else if (state.phase === 7) {
+      if (elapsed >= CONFIG.phaseMs.spread) setPhase(1, now);
+      else updateSpread(elapsed);
+    } else {
+      state.running = false;
+      return;
+    }
+    updateProgress(now);
+    requestAnimationFrame(animate);
+  }
+
+  function showStaticRing() {
+    document.documentElement.classList.remove('pre-build');
+    const center = { x: innerWidth / 2, y: innerHeight / 2 };
+    cursorNodes.forEach((cursor, index) => {
+      const angle = Math.PI * 2 * index / CONFIG.cursorCount;
+      setCursorPosition(index, center.x + Math.cos(angle) * CONFIG.ringRadius, center.y + Math.sin(angle) * CONFIG.ringRadius, angle + Math.PI / 2, false);
+    });
+    clearTrail();
+    scanOverlay.style.opacity = '0';
+    scanOverlay.setAttribute('aria-hidden', 'true');
+    scanProgress.style.width = '0%';
+    phaseLabel.textContent = `${CONFIG.cursorCount} cursores · Anel estático`;
+    phaseStatus.textContent = 'Movimento reduzido';
+    progressBar.style.width = '100%';
+  }
+
+  // Começa (e reinicia) pela construção: a página aparece sendo montada pelos cursores.
+  function restart() {
+    if (reducedMotion) {
+      showStaticRing();
+      return;
+    }
+    const now = performance.now();
+    cleanupBuild();
+    scrollTo({ top: 0, behavior: 'instant' });
+    document.documentElement.classList.add('pre-build');
+    phaseDurations[4] = CONFIG.phaseMs.build;
+    recomputeCycle();
+    cursorNodes.forEach((cursor, index) => {
+      setCursorPosition(index, Math.random() * innerWidth, Math.random() * innerHeight, Math.random() * Math.PI * 2, false);
+    });
+    history.length = 0;
+    clearTrail();
+    state.firstBuild = true;
+    state.runStart = now;
+    state.progressBase = phaseDurations.slice(0, 4).reduce((total, duration) => total + duration, 0);
+    setPhase(5, now);
+    if (!state.running) {
+      state.running = true;
+      requestAnimationFrame(animate);
+    }
+  }
+
+  for (let index = 0; index < trailSegmentCount; index += 1) {
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.style.display = 'none';
+    trailGroup.appendChild(path);
+    trailPaths.push(path);
+  }
+  for (let index = 0; index < CONFIG.cursorCount; index += 1) createCursor(index);
+  replayButton.addEventListener('click', restart);
+  ['wheel', 'touchstart', 'keydown'].forEach(type => addEventListener(type, () => { if (state.phase === 5) state.userScrolled = true; }, { passive: true }));
+
+  document.querySelectorAll('.filter').forEach(button => {
+    button.addEventListener('click', () => {
+      document.querySelectorAll('.filter').forEach(item => item.classList.remove('active'));
+      button.classList.add('active');
+      applyProjectFilter();
+    });
+  });
+  document.querySelector('#project-search').addEventListener('input', applyProjectFilter);
+  function applyProjectFilter() {
+    const filter = document.querySelector('.filter.active').dataset.filter;
+    const search = document.querySelector('#project-search').value.toLowerCase();
+    document.querySelectorAll('.project-card').forEach(card => {
+      const categories = card.dataset.category.split(' ');
+      const matchesFilter = filter === 'Todos' || categories.includes(filter);
+      card.hidden = !(matchesFilter && card.textContent.toLowerCase().includes(search));
+    });
+  }
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        document.querySelectorAll('.nav-links a').forEach(link => {
+          link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`);
+        });
+      }
+    });
+  }, { rootMargin: '-30% 0px -60%' });
+  document.querySelectorAll('section[id]').forEach(section => observer.observe(section));
+
+  if (reducedMotion) showStaticRing();
+  else {
+    restart();
+  }
+</script>
+  <script>
+  // Menu do celular: abre/fecha, fecha ao escolher um link, ao apertar Esc ou ao voltar para tela grande.
+  (function () {
+    var nav = document.querySelector('.nav'), btn = document.getElementById('nav-toggle');
+    if (!nav || !btn) return;
+    function setOpen(open) {
+      nav.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', String(open));
+      btn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+      btn.textContent = open ? '✕' : '☰';
+    }
+    btn.addEventListener('click', function () { setOpen(!nav.classList.contains('open')); });
+    nav.querySelectorAll('.nav-links a').forEach(function (a) { a.addEventListener('click', function () { setOpen(false); }); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+    matchMedia('(min-width: 901px)').addEventListener('change', function (e) { if (e.matches) setOpen(false); });
+  })();
+  </script>
+  <script>
+  // Foto 3D: inclina conforme o ponteiro (mouse ou dedo) e move o brilho.
+  (function () {
+    var card = document.getElementById('p3d-card'), stage = document.getElementById('p3d-stage');
+    if (!card || !stage) return;
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var MAX = 18;
+    function setTilt(nx, ny) {
+      if (reduce) return;
+      card.classList.remove('p3d-rest');
+      card.style.setProperty('--ry', (nx * MAX) + 'deg');
+      card.style.setProperty('--rx', (-ny * MAX) + 'deg');
+      card.style.setProperty('--gx', ((nx + 1) * 50) + '%');
+      card.style.setProperty('--gy', ((ny + 1) * 50) + '%');
+    }
+    function reset() {
+      card.classList.add('p3d-rest');
+      card.style.setProperty('--ry', '0deg'); card.style.setProperty('--rx', '0deg');
+      card.style.setProperty('--gx', '50%'); card.style.setProperty('--gy', '50%');
+    }
+    function fromPointer(e) {
+      var r = stage.getBoundingClientRect();
+      var nx = ((e.clientX - r.left) / r.width - .5) * 2, ny = ((e.clientY - r.top) / r.height - .5) * 2;
+      setTilt(Math.max(-1, Math.min(1, nx)), Math.max(-1, Math.min(1, ny)));
+    }
+    stage.addEventListener('pointermove', fromPointer);
+    stage.addEventListener('pointerdown', fromPointer);
+    stage.addEventListener('pointerleave', reset);
+    stage.addEventListener('pointerup', function (e) { if (e.pointerType !== 'mouse') reset(); });
+  })();
+  </script>
+</body>
+</html>
